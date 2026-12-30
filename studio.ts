@@ -68,7 +68,7 @@ export function studio(
     W = w;
     H = h;
     const ratio = Math.min(
-      low ? 1 : 1.7,
+      low ? 1 : w < 740 ? 1.4 : 1.7,
       devicePixelRatio,
       Math.sqrt((low ? 950000 : 2350000) / (w * h)),
     );
@@ -97,17 +97,27 @@ export function studio(
         ease = T.MathUtils.smoothstep;
       const focus = ease(t, 0, 0.205) * (1 - ease(t, 0.73, 0.995));
       const spin = ease(t, 0.724, 1);
-      const first = p < 1;
-      const side = first ? 1 : -1;
+      const first = p < 1,
+        lastFlavor = p >= 2;
+      const side = first || lastFlavor ? 1 : -1;
       const turn = side * 2 * Math.PI * spin;
       const arc = ease(t, 0.14, 0.66);
-      const lean = first ? 0.21 + 0.22 * arc : -0.48 + 0.18 * arc;
-      const yaw = first ? -0.46 + 0.38 * arc : 0.14 + 0.48 * arc;
+      const lean = lastFlavor
+        ? -0.22 + 0.39 * arc
+        : first
+          ? 0.21 + 0.22 * arc
+          : -0.48 + 0.18 * arc;
+      const yaw = lastFlavor
+        ? 0.34 - 0.74 * arc
+        : first
+          ? -0.46 + 0.38 * arc
+          : 0.14 + 0.48 * arc;
       const free = 1 - focus;
       const response = 1 - 0.45 * focus;
       const sway = focus * Math.sin(time * 1.13);
       const tilt =
-        (first ? 0.42 : 0.58) * focus - 0.62 * Math.sin(spin * Math.PI);
+        (lastFlavor ? 0.52 : first ? 0.42 : 0.58) * focus -
+        0.62 * Math.sin(spin * Math.PI);
       const body = product.group;
       body.position.set(
         x * 0.23 * response +
@@ -137,10 +147,10 @@ export function studio(
       key.position.set(-4 + 3 * x * response + wave * 4, 4.7, 4);
       rim.intensity = 2.65 + b * 1.5;
       scene.environmentRotation.y = -0.04 + 0.48 * x * response + 0.47 * wave;
-      product.change(Math.floor(p) + spin);
+      product.change(Math.min(2, Math.floor(p) + spin));
       product.lid.update(t);
       juice.update(t, Math.floor(p), low || mobile);
-      fruit.change(p);
+      fruit.change(Math.min(2, Math.floor(p) + spin));
       const locations = [
         [-0.282, 0.286, 0.46, 0.78],
         [0.258, -0.293, 0.15, 0.74],

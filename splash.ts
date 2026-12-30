@@ -92,16 +92,29 @@ export function splash() {
             (k === 1 ? 3.4 : k === 3 ? 6 : 10) *
             d.speed *
             (0.48 + 0.68 * pressure(d.birth));
-          const travel = age * speed;
+          const drag = k === 3 ? 7 : 1.7 + 0.045 / d.size;
+          const travel = (speed * -Math.expm1(-drag * age)) / drag;
           const radius = d.size * ease(u, 0, 0.1) * (1 - ease(u, 0.58, 1));
           dummy.position.set(
             d.vx * (0.068 + travel),
             travel,
             d.vz * (0.064 + travel * 0.36) - travel * 0.12,
           );
-          dummy.position.addScaledVector(gravity, (k > 1 ? 2 : 29) * age * age);
-          dummy.scale.set(radius, radius * (k === 0 ? 1.65 : 1), radius);
-          dummy.rotation.z = -Math.atan(d.vx);
+          const g = k > 1 ? -3 : 58;
+          dummy.position.addScaledVector(
+            gravity,
+            (g * (age - travel / speed)) / drag,
+          );
+          if (dummy.position.y < radius) continue;
+          dummy.scale.set(
+            radius,
+            radius * (k === 0 ? 1 + 0.95 * Math.exp(-5 * u) : 1),
+            radius,
+          );
+          dummy.rotation.z = -Math.atan2(
+            d.vx * speed,
+            speed + gravity.y * g * age,
+          );
           dummy.updateMatrix();
           mesh.setMatrixAt(n++, dummy.matrix);
         }
@@ -114,7 +127,7 @@ export function splash() {
         const u = base.getY(j) + 0.5,
           age = u * Math.min(0.106, t - 0.37),
           birth = t - age;
-        const h = age * 11.4,
+        const h = (11.4 * -Math.expm1(-2 * age)) / 2,
           r =
             (0.096 + 0.09 * u) *
             pressure(birth) *

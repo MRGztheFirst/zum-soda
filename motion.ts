@@ -25,7 +25,7 @@ const state: Pose = { progress: 0, index: 0, x: 0, y: 0, time: 0, burst: 0 };
 const distance = () => section.offsetHeight - stage.offsetHeight;
 export function go(index: number) {
   window.scrollTo({
-    top: (distance() * ((index + 3) % 3)) / 2.32,
+    top: (distance() * ((index + 3) % 3)) / 3,
     behavior: reduce.matches ? "instant" : "smooth",
   });
 }
@@ -105,7 +105,7 @@ export function animate(initial: View) {
     scroll,
     { value: 0 },
     {
-      value: 2.32,
+      value: 3,
       ease: "none",
       onUpdate: () => {
         dirty = true;
@@ -117,14 +117,14 @@ export function animate(initial: View) {
         scrub: true,
         snap: {
           snapTo: (progress: number, trigger?: ScrollTrigger) => {
-            const position = progress * 2.32;
+            const position = progress * 3;
             const phase = position % 1;
-            if (reduce.matches || position >= 2 || phase < 0.22 || phase > 0.84)
+            if (reduce.matches || position >= 3 || phase < 0.22 || phase > 0.84)
               return progress;
             return (
               (trigger?.direction === -1
                 ? Math.floor(position)
-                : Math.ceil(position)) / 2.32
+                : Math.ceil(position)) / 3
             );
           },
           inertia: false,
@@ -140,18 +140,19 @@ export function animate(initial: View) {
     if (!visible || document.hidden || (!dirty && reduce.matches)) return;
     dirty = false;
     const still = reduce.matches,
-      raw = Math.min(2, scroll.value),
-      i = Math.round(raw),
+      raw = Math.min(3, scroll.value),
+      i = Math.min(2, Math.floor(raw + (still ? 0.5 : 0.232))),
       fraction = raw % 1,
       p = Math.floor(raw) + fraction * fraction * (3 - 2 * fraction),
       dt = Math.min(ms, 65) * 0.001;
     state.index = i;
     state.progress = still ? i : p;
     state.burst = still ? 0 : Math.sin(Math.PI * p) ** 2;
-    stage.style.setProperty(
-      "--focus",
-      String(still ? 0 : Math.min(1, state.burst * 3)),
-    );
+    if (backgroundProgress !== state.progress)
+      stage.style.setProperty(
+        "--focus",
+        String(still ? 0 : Math.min(1, state.burst * 3)),
+      );
     state.time = still ? 0 : state.time + dt;
     const damping = 1 - Math.exp(-6 * dt);
     state.x = still ? 0 : state.x + (px - state.x) * damping;
@@ -178,7 +179,7 @@ export function animate(initial: View) {
     }
     if (backgroundProgress !== state.progress) {
       backgroundProgress = state.progress;
-      const low = Math.floor(state.progress);
+      const low = Math.min(2, Math.floor(state.progress));
       stage.style.setProperty(
         "--bg",
         gsap.utils.interpolate(

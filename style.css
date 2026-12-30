@@ -57,7 +57,7 @@ input:focus-visible {
   outline-offset: 4px;
 }
 #sabores {
-  height: 335svh;
+  height: 403svh;
 }
 .stage {
   height: 100svh;
@@ -477,11 +477,10 @@ dialog a {
   min-height: 44px;
   white-space: nowrap;
 }
-.credits a::after {
-  content: "↗";
+footer svg {
   transition: transform 0.22s;
 }
-.credits a:is(:hover, :focus-visible)::after {
+footer a:is(:hover, :focus-visible) svg {
   transform: translate(3px, -3px);
 }
 .credits a:hover {
@@ -638,5 +637,65 @@ footer .byline {
     box-shadow: 0 0 0 8px
       color-mix(in srgb, var(--bg) calc(95% * var(--focus, 0)), transparent);
     border-radius: 8px;
+  }
+}
+
+footer .pill {
+  display: inline-flex;
+  gap: 0.5em;
+  align-items: center;
+}
+footer svg {
+  width: 1.12em;
+  height: 1.12em;
+  flex: none;
+}
+.credits a {
+  line-height: 1.4;
+}
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  .pill {
+    transition:
+      scale 0.18s,
+      translate 0.22s,
+      background-color 0.2s,
+      color 0.2s;
+  }
+  @media (hover: hover) {
+    button:hover,
+    .pill:hover {
+      translate: 0 -2px;
+    }
+  }
+  button:active,
+  .pill:active {
+    scale: 0.94;
+    translate: 0 1px;
+  }
+  @supports (animation-timeline: view()) {
+    .spread h2 {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    @keyframes rise {
+      from {
+        transform: translateY(30px);
+        opacity: 0.45;
+      }
+      to {
+        transform: none;
+        opacity: 1;
+      }
+    }
+  }
+}
+@media (max-width: 360px) {
+  .credits a {
+    gap: 0.18em;
+  }
+  .credits nav {
+    font-size: 12px;
   }
 }
