@@ -1,7 +1,8 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import { flavors } from "./art";
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 export type Pose = {
   progress: number;
   index: number;
@@ -23,7 +24,21 @@ const stage = el(".stage"),
   title = el("h1");
 const state: Pose = { progress: 0, index: 0, x: 0, y: 0, time: 0, burst: 0 };
 const distance = () => section.offsetHeight - stage.offsetHeight;
+let arrowTween: gsap.core.Tween | undefined;
+function changeByArrow(step: number) {
+  const index = (state.index + step + 3) % 3;
+  if (reduce.matches) return go(index);
+  const top = (distance() * index) / 3;
+  const spans = (Math.abs(top - scrollY) * 3) / distance();
+  arrowTween?.kill();
+  arrowTween = gsap.to(window, {
+    scrollTo: { y: top, autoKill: true },
+    duration: 1.65 * Math.max(0.5, spans),
+    ease: "sine.inOut",
+  });
+}
 export function go(index: number) {
+  arrowTween?.kill();
   window.scrollTo({
     top: (distance() * ((index + 3) % 3)) / 3,
     behavior: reduce.matches ? "instant" : "smooth",
@@ -61,8 +76,8 @@ export function controls() {
     }
     if ((e.target as Element).closest("dialog a")) modal.close();
   });
-  el("#prev").onclick = () => go(state.index - 1);
-  el("#next").onclick = () => go(state.index + 1);
+  el("#prev").onclick = () => changeByArrow(-1);
+  el("#next").onclick = () => changeByArrow(1);
   el("#hint").onclick = () =>
     state.index < 2
       ? go(state.index + 1)
@@ -119,7 +134,13 @@ export function animate(initial: View) {
           snapTo: (progress: number, trigger?: ScrollTrigger) => {
             const position = progress * 3;
             const phase = position % 1;
-            if (reduce.matches || position >= 3 || phase < 0.22 || phase > 0.84)
+            if (
+              arrowTween?.isActive() ||
+              reduce.matches ||
+              position >= 3 ||
+              phase < 0.22 ||
+              phase > 0.84
+            )
               return progress;
             return (
               (trigger?.direction === -1
