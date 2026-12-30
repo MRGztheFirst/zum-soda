@@ -97,8 +97,7 @@ header {
   letter-spacing: -2px;
 }
 .pill,
-.pager button,
-fieldset button {
+.pager button {
   display: inline-grid;
   place-items: center;
   border: 2px solid;
@@ -138,9 +137,7 @@ fieldset button {
   stroke-width: 2.5;
 }
 .pill:hover,
-.pager button:hover,
-fieldset button[aria-pressed="true"],
-fieldset button:hover {
+.pager button:hover {
   background: var(--dark);
   border-color: var(--dark);
   color: var(--cream);
@@ -293,35 +290,119 @@ p {
   font-size: 10vw;
 }
 fieldset {
+  container-type: inline-size;
+  min-width: 0;
   margin: 22px 0;
   border: none;
   padding: 0;
 }
 fieldset div {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(6px, 2cqi, 12px);
+  max-width: 500px;
 }
 legend,
 label {
   margin-bottom: 10px;
 }
-fieldset button {
-  padding: 10px 16px;
+.fruit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25em;
+  min-height: 46px;
+  padding: clamp(2px, 1cqi, 5px) clamp(4px, 2cqi, 12px) clamp(2px, 1cqi, 5px)
+    clamp(2px, 1cqi, 5px);
+  border: 3px solid var(--dark);
+  border-radius: 50px;
+  background: var(--cream);
+  box-shadow: 0 5px 0 var(--dark);
+  font: clamp(13px, 5cqi, 23px)/1 A;
+  text-transform: uppercase;
+}
+.fruit canvas {
+  width: clamp(24px, 9.4cqi, 42px);
+  height: clamp(24px, 9.4cqi, 42px);
+  transition:
+    rotate 0.3s cubic-bezier(0.2, 1.7, 0.4, 1),
+    scale 0.3s cubic-bezier(0.2, 1.7, 0.4, 1);
+}
+.fruit:hover canvas {
+  rotate: 14deg;
+}
+.fruit[aria-pressed="true"] {
+  translate: 0 4px;
+  background: var(--flavor);
+  box-shadow: 0 1px 0 var(--dark);
+}
+.fruit[aria-pressed="true"] canvas {
+  rotate: -14deg;
+  scale: 1.2;
 }
 input {
+  --thumb: 38px;
+  --edge: calc(var(--thumb) / 2 + var(--amount, 0.65) * (100% - var(--thumb)));
+  appearance: none;
   width: 100%;
-  accent-color: var(--dark);
-  cursor: pointer;
-  height: 30px;
+  height: 44px;
   margin: 0;
+  background: none;
+  cursor: pointer;
+}
+input::-webkit-slider-runnable-track {
+  box-sizing: border-box;
+  background: linear-gradient(
+    90deg,
+    var(--first) var(--edge),
+    var(--second) var(--edge)
+  );
+  height: 26px;
+  border: 3px solid var(--dark);
+  border-radius: 50px;
+}
+input::-moz-range-track {
+  box-sizing: border-box;
+  background: linear-gradient(
+    90deg,
+    var(--first) var(--edge),
+    var(--second) var(--edge)
+  );
+  height: 26px;
+  border: 3px solid var(--dark);
+  border-radius: 50px;
+}
+input::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -9px;
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 3px solid var(--dark);
+  border-radius: 50%;
+  background: var(--cream);
+}
+input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 3px solid var(--dark);
+  border-radius: 50%;
+  background: var(--cream);
 }
 figure {
   text-align: center;
 }
 #drink {
+  position: relative;
   width: 100%;
   display: block;
+  margin-top: -22.7%;
+  pointer-events: none;
+}
+#mistura h2 span {
+  display: inline-block;
+  transform-origin: 0 100%;
 }
 figcaption {
   font: clamp(22px, 2.5vw, 46px) A;
@@ -425,10 +506,6 @@ dialog a {
   .sticker {
     font-size: 14vw;
     padding: 0 5vw;
-  }
-  fieldset button {
-    padding: 10px;
-    font-size: 14px;
   }
   footer {
     padding: 8vw 4vw;
@@ -573,10 +650,6 @@ footer a:is(:hover, :focus-visible) svg {
   }
   small {
     letter-spacing: 0.4px;
-  }
-  fieldset button {
-    padding: 9px 8px;
-    font-size: 13px;
   }
 }
 @media (max-height: 500px) {
