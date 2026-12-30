@@ -31,6 +31,7 @@ export async function studio(
   context: WebGL2RenderingContext,
   labels: HTMLCanvasElement[],
 ): Promise<View> {
+  const loading = fruits();
   const renderer = new T.WebGLRenderer({
     canvas,
     context,
@@ -45,7 +46,7 @@ export async function studio(
     rim = new T.DirectionalLight(0xfffbeb, 3);
   rim.position.set(4, 3, -4);
   const product = can(labels),
-    fruit = fruits(),
+    fruit = await loading,
     juice = splash();
   scene.add(
     product.group,
