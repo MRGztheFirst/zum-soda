@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>ZUM!</title>
+  <rect width="64" height="64" rx="15" fill="#e63422"/>
+  <g transform="rotate(-7 32 32)" fill="#fff6db">
+    <path d="M12 12h27v9L23 42h14v10H9v-9l16-21H12z"/>
+    <path d="M44 12h12l-4 26h-9z"/>
+    <circle cx="47" cy="47" r="5.5"/>
+  </g>
+</svg>
