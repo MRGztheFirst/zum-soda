@@ -562,11 +562,6 @@ dialog a {
   padding-top: 2vw;
   justify-content: space-between;
 }
-.credits p {
-  margin: 0;
-  font: 400 14px/1.55 Arial;
-  text-align: right;
-}
 .credits a {
   display: inline-flex;
   gap: 0.4em;
@@ -590,9 +585,6 @@ footer a:is(:hover, :focus-visible) svg {
     align-items: start;
     gap: 8px;
   }
-  .credits p {
-    text-align: left;
-  }
   .credits nav {
     gap: 24px;
   }
@@ -613,9 +605,6 @@ footer a:is(:hover, :focus-visible) svg {
     width: 100%;
     gap: 4px;
     font-size: clamp(12px, 3.5vw, 15px);
-  }
-  .credits p {
-    font-size: 13px;
   }
   .word {
     margin: 7vw 0;
