@@ -25,15 +25,18 @@ const stage = el(".stage"),
 const state: Pose = { progress: 0, index: 0, x: 0, y: 0, time: 0, burst: 0 };
 const distance = () => section.offsetHeight - stage.offsetHeight;
 let arrowTween: gsap.core.Tween | undefined;
+let arrowIndex = 0;
 function changeByArrow(step: number) {
-  const index = (state.index + step + 3) % 3;
+  const current = arrowTween?.isActive() ? arrowIndex : state.index;
+  const index = (current + step + 3) % 3;
+  arrowIndex = index;
   if (reduce.matches) return go(index);
   const top = (distance() * index) / 3;
   const spans = (Math.abs(top - scrollY) * 3) / distance();
   arrowTween?.kill();
   arrowTween = gsap.to(window, {
     scrollTo: { y: top, autoKill: true },
-    duration: 1.65 * Math.max(0.5, spans),
+    duration: 5 * gsap.utils.clamp(0.5, 1, spans),
     ease: "sine.inOut",
   });
 }
