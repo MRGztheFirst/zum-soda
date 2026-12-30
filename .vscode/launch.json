@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "ZUM!",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev",
+      "serverReadyAction": {
+        "pattern": "Local:.*127[.]0[.]0[.]1",
+        "uriFormat": "http://127.0.0.1:5173/",
+        "action": "debugWithEdge",
+        "webRoot": "${workspaceFolder}"
+      }
+    }
+  ]
+}
