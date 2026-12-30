@@ -52,9 +52,10 @@ export function studio(
     ...fruit.items,
     key,
     rim,
-    juice.group,
+
     new T.HemisphereLight(0xffffff, 0xffcca6, 0.86),
   );
+  product.lid.outlet.add(juice.group);
   let W = 0,
     H = 0,
     height = 0,
@@ -92,25 +93,53 @@ export function studio(
       const mobile = W < 740,
         wave = Math.sin(p * Math.PI),
         bob = 0.065 * Math.sin(time * 1.48);
-      camera.position.set(
-        0.26 * x,
-        0.13 + 0.22 * y,
-        (height / (2 * Math.tan((35 * Math.PI) / 360))) * (1 + b * 0.14),
-      );
-      camera.lookAt(0, -height * 0.013, 0);
-      key.position.set(-4 + 3 * x + wave * 4, 4.7, 4);
-      rim.intensity = 2.65 + b * 1.5;
-      scene.environmentRotation.y = -0.04 + 0.48 * x + 0.47 * wave;
+      const t = p % 1,
+        ease = T.MathUtils.smoothstep;
+      const focus = ease(t, 0, 0.205) * (1 - ease(t, 0.73, 0.995));
+      const spin = ease(t, 0.724, 1);
+      const first = p < 1;
+      const side = first ? 1 : -1;
+      const turn = side * 2 * Math.PI * spin;
+      const arc = ease(t, 0.14, 0.66);
+      const lean = first ? 0.21 + 0.22 * arc : -0.48 + 0.18 * arc;
+      const yaw = first ? -0.46 + 0.38 * arc : 0.14 + 0.48 * arc;
+      const free = 1 - focus;
+      const response = 1 - 0.45 * focus;
+      const sway = focus * Math.sin(time * 1.13);
+      const tilt =
+        (first ? 0.42 : 0.58) * focus - 0.62 * Math.sin(spin * Math.PI);
       const body = product.group;
-      body.position.set(x * 0.23, bob - y * 0.18, 0);
+      body.position.set(
+        x * 0.23 * response +
+          0.045 * sway +
+          side * focus * (mobile ? 0.19 : 0.34),
+        bob - y * 0.18 * response - focus * (first ? 0.06 : 0.22),
+        0,
+      );
       body.rotation.set(
-        0.12 + y * 0.22 + wave * 0.56,
-        -p * Math.PI + x * 0.62,
-        -0.21 + 0.46 * wave + x * 0.13,
+        tilt + 0.12 * free + y * 0.22 * response + 0.026 * sway,
+        yaw * focus - turn + x * 0.62 * response + 0.055 * sway,
+        lean * focus +
+          -0.21 * free +
+          x * 0.13 * response +
+          0.032 * focus * Math.sin(time * 1.6),
         "ZXY",
       );
-      product.change(p);
-      juice.update(p, b, low || mobile);
+      const distance =
+        (height * (1 + b * 0.14)) / (2 * Math.tan((35 * Math.PI) / 360));
+      const target = -height * 0.013;
+      camera.position.set(
+        0.26 * x * free,
+        target + 0.13 + 0.22 * y * free,
+        distance,
+      );
+      camera.lookAt(0, target, 0);
+      key.position.set(-4 + 3 * x * response + wave * 4, 4.7, 4);
+      rim.intensity = 2.65 + b * 1.5;
+      scene.environmentRotation.y = -0.04 + 0.48 * x * response + 0.47 * wave;
+      product.change(Math.floor(p) + spin);
+      product.lid.update(t);
+      juice.update(t, Math.floor(p), low || mobile);
       fruit.change(p);
       const locations = [
         [-0.282, 0.286, 0.46, 0.78],
@@ -136,6 +165,8 @@ export function studio(
             y * 0.38,
           z + Math.sin(phase) * 0.24 + wave * (i % 2 ? 1.4 : -1.4),
         );
+        if (i === 4 && !mobile)
+          item.position.y = Math.min(item.position.y, height * 0.235);
         item.rotation.set(
           [0.41, -0.69, 0.07, 0.22, 0.16][i] +
             Math.sin(phase) * 0.14 +

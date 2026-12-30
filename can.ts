@@ -1,3 +1,4 @@
+import { makeLid } from "./lid";
 import * as T from "three";
 export function random(seed: number) {
   return () =>
@@ -93,7 +94,6 @@ export function can(labels: HTMLCanvasElement[]) {
       [0.765, 2.123],
       [0.73, 2.125],
       [0.7, 2.17],
-      [0, 2.17],
     ],
     metal,
   );
@@ -114,16 +114,9 @@ export function can(labels: HTMLCanvasElement[]) {
   }
   ring(0.86, 0.021, 2.236);
   ring(0.75, 0.012, 2.139, 0, 1, groove);
-  ring(0.265, 0.012, 2.171, 0.34, 0.83, groove);
   ring(0.807, 0.033, -2.223);
-  ring(0.217, 0.06, 2.213, -0.226, 0.73);
-  ring(0.125, 0.049, 2.207, 0.08, 1.35);
-  const stud = new T.Mesh(
-    new T.CylinderGeometry(0.072, 0.08, 0.065, 24),
-    metal,
-  );
-  stud.position.y = 2.21;
-  group.add(stud);
+  const lid = makeLid(metal, groove);
+  group.add(lid.lid);
   const rand = random(12),
     obj = new T.Object3D();
   const drops = new T.InstancedMesh(
@@ -155,6 +148,7 @@ export function can(labels: HTMLCanvasElement[]) {
   return {
     group,
     maps,
+    lid,
     change(p: number) {
       const i = Math.min(1, Math.floor(p));
       print.map = maps[i];

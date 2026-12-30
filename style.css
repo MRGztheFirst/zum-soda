@@ -618,3 +618,25 @@ dialog a {
 footer .byline {
   row-gap: 20px;
 }
+#hint,
+.shadow {
+  opacity: calc(1 - var(--focus, 0));
+}
+@media (max-aspect-ratio: 1/1) and (min-height: 501px) {
+  #art {
+    mask-image: linear-gradient(black 88%, transparent);
+  }
+}
+@media (min-aspect-ratio: 1/1) {
+  .controls > div:first-child,
+  .pager {
+    background: color-mix(
+      in srgb,
+      var(--bg) calc(95% * var(--focus, 0)),
+      transparent
+    );
+    box-shadow: 0 0 0 8px
+      color-mix(in srgb, var(--bg) calc(95% * var(--focus, 0)), transparent);
+    border-radius: 8px;
+  }
+}

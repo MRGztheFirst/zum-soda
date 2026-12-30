@@ -115,6 +115,23 @@ export function animate(initial: View) {
         start: "top top",
         end: () => "+=" + distance(),
         scrub: true,
+        snap: {
+          snapTo: (progress: number, trigger?: ScrollTrigger) => {
+            const position = progress * 2.32;
+            const phase = position % 1;
+            if (reduce.matches || position >= 2 || phase < 0.22 || phase > 0.84)
+              return progress;
+            return (
+              (trigger?.direction === -1
+                ? Math.floor(position)
+                : Math.ceil(position)) / 2.32
+            );
+          },
+          inertia: false,
+          delay: 0.4,
+          duration: 0.85,
+          ease: "power2.inOut",
+        },
         invalidateOnRefresh: true,
       },
     },
@@ -131,6 +148,10 @@ export function animate(initial: View) {
     state.index = i;
     state.progress = still ? i : p;
     state.burst = still ? 0 : Math.sin(Math.PI * p) ** 2;
+    stage.style.setProperty(
+      "--focus",
+      String(still ? 0 : Math.min(1, state.burst * 3)),
+    );
     state.time = still ? 0 : state.time + dt;
     const damping = 1 - Math.exp(-6 * dt);
     state.x = still ? 0 : state.x + (px - state.x) * damping;
