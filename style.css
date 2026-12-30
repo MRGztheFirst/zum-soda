@@ -115,7 +115,27 @@ fieldset button {
   width: 56px;
   aspect-ratio: 1;
   padding: 0;
-  font: 30px Arial;
+  font-size: 30px;
+}
+.icon {
+  display: block;
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#menu,
+#hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+#menu .icon {
+  stroke-width: 2.5;
 }
 .pill:hover,
 .pager button:hover,
@@ -149,10 +169,10 @@ strong {
   transform: translateX(-50%);
   white-space: nowrap;
 }
-#hint span {
-  display: inline-block;
-  font: 22px Arial;
-  vertical-align: middle;
+#hint .icon {
+  width: 1.6em;
+  height: 1.6em;
+  stroke-width: 2;
 }
 h1 {
   position: absolute;

@@ -26,11 +26,11 @@ function environment() {
   map.colorSpace = T.SRGBColorSpace;
   return map;
 }
-export function studio(
+export async function studio(
   canvas: HTMLCanvasElement,
   context: WebGL2RenderingContext,
   labels: HTMLCanvasElement[],
-): View {
+): Promise<View> {
   const renderer = new T.WebGLRenderer({
     canvas,
     context,
@@ -56,6 +56,7 @@ export function studio(
     new T.HemisphereLight(0xffffff, 0xffcca6, 0.86),
   );
   product.lid.outlet.add(juice.group);
+  await renderer.compileAsync(scene, camera);
   let W = 0,
     H = 0,
     height = 0,

@@ -17,7 +17,8 @@ async function start() {
   if (!context) return;
   try {
     const { studio } = await import("./studio");
-    const view = studio(surface, context, labels);
+    const view = await studio(surface, context, labels);
+    if (context.isContextLost()) return view.dispose?.();
     surface.id = "art";
     surface.setAttribute("aria-hidden", "true");
     surface.addEventListener(
