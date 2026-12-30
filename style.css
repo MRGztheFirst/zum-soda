@@ -1,0 +1,442 @@
+.grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.grain {
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' width='170' height='170' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.78' type='fractalNoise' seed='15' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='1' d='M0 0h170v170H0z'/%3E%3C/svg%3E");
+}
+
+* {
+  box-sizing: border-box;
+}
+:root {
+  --cream: #fff6db;
+  --red: #e63422;
+  --dark: #231813;
+  --green: #006745;
+  --bg: #ffe9cb;
+  --ink: var(--red);
+  color: var(--dark);
+  font: bold 15px Arial;
+  background: var(--cream);
+}
+body,
+figure,
+h1,
+h2,
+dl,
+dd {
+  margin: 0;
+}
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+}
+button,
+a {
+  touch-action: manipulation;
+}
+button:active {
+  scale: 0.96;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px dashed currentColor;
+  outline-offset: 4px;
+}
+#sabores {
+  height: 335svh;
+}
+.stage {
+  height: 100svh;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 44%, #fff8, transparent 72%), var(--bg);
+}
+header,
+.controls,
+nav,
+.pager,
+footer > div:first-child,
+label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2vw;
+}
+header,
+.controls {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  z-index: 2;
+}
+header {
+  top: 3.5%;
+}
+.controls {
+  bottom: 4.5%;
+}
+.logo {
+  font: 48px/1 A;
+  transform: rotate(-7deg) skew(-10deg);
+  letter-spacing: -2px;
+}
+.pill,
+.pager button,
+fieldset button {
+  display: inline-grid;
+  place-items: center;
+  border: 2px solid;
+  border-radius: 50px;
+  padding: 12px 22px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.pager {
+  gap: 15px;
+}
+.pager button {
+  width: 56px;
+  aspect-ratio: 1;
+  padding: 0;
+  font: 30px Arial;
+}
+.pill:hover,
+.pager button:hover,
+fieldset button[aria-pressed="true"],
+fieldset button:hover {
+  background: var(--dark);
+  border-color: var(--dark);
+  color: var(--cream);
+}
+nav :not(.pill):hover,
+#hint:hover {
+  text-decoration: underline;
+}
+small,
+#hint,
+legend,
+label {
+  font: 700 12px/1.4 monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+strong {
+  display: block;
+  font: 32px/1.2 A;
+  text-transform: uppercase;
+  margin-top: 5px;
+}
+#hint {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+#hint span {
+  display: inline-block;
+  font: 22px Arial;
+  vertical-align: middle;
+}
+h1 {
+  position: absolute;
+  top: 49%;
+  left: 50%;
+  color: var(--ink);
+  font: min(28vw, 43svh)/1.32 A;
+  letter-spacing: -0.038em;
+  transform: translate(-50%, -50%) scaleX(var(--fit, 1));
+  white-space: nowrap;
+}
+h1 span {
+  display: inline-block;
+}
+#art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.shadow {
+  position: absolute;
+  top: 83%;
+  left: 50%;
+  width: min(35vw, 42svh);
+  height: 5%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse, #57230a47, transparent 68%);
+  filter: blur(5px);
+}
+.spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 9vw 8vw;
+  gap: 8vw;
+  position: relative;
+  overflow: hidden;
+}
+#ingredientes {
+  background: var(--green);
+  color: var(--cream);
+}
+h2,
+.poster span,
+.word {
+  font: 9.6vw/1.045 A;
+  letter-spacing: -0.018em;
+  text-transform: uppercase;
+}
+h2 {
+  margin: 3vw 0;
+}
+.faces {
+  display: flex;
+  padding: 0 0 3vw 4%;
+}
+.faces canvas {
+  width: 35%;
+  margin-left: -4%;
+  rotate: -15deg;
+  filter: drop-shadow(3px 5px 0 #231813);
+}
+.faces canvas:nth-child(2) {
+  rotate: 10deg;
+  translate: 0 -10%;
+}
+dt {
+  font: clamp(28px, 3vw, 56px) A;
+  border-top: 2px solid;
+  margin-top: 1em;
+  padding: 0.4em 0 0.1em;
+}
+dd,
+p {
+  font: 500 clamp(17px, 1.45vw, 24px)/1.42 Arial;
+  max-width: 36em;
+}
+#historia {
+  background: #ffae20;
+}
+#historia h2 {
+  font-size: 9.6vw;
+}
+.poster {
+  position: relative;
+  text-align: center;
+  transform: rotate(-7deg);
+  padding: 3vw 0;
+  background: var(--cream);
+  box-shadow: 1vw 1vw 0 var(--dark);
+  border: 3px solid;
+}
+.poster span {
+  display: block;
+  color: var(--red);
+  margin-bottom: 2vw;
+  font-size: 14vw;
+}
+.sticker {
+  position: absolute;
+  top: 40%;
+  right: -9%;
+  background: var(--green);
+  color: var(--cream);
+  border-radius: 50%;
+  font: 6vw A;
+  transform: rotate(18deg);
+  padding: 0 2vw;
+  border: 4px solid;
+}
+#mistura {
+  background: var(--paper, #ffe9cb);
+  transition: background 0.3s;
+}
+#mistura h2 {
+  font-size: 10vw;
+}
+fieldset {
+  margin: 22px 0;
+  border: none;
+  padding: 0;
+}
+fieldset div {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+legend,
+label {
+  margin-bottom: 10px;
+}
+fieldset button {
+  padding: 10px 16px;
+}
+input {
+  width: 100%;
+  accent-color: var(--dark);
+  cursor: pointer;
+  height: 30px;
+  margin: 0;
+}
+figure {
+  text-align: center;
+}
+#drink {
+  width: 100%;
+  display: block;
+}
+figcaption {
+  font: clamp(22px, 2.5vw, 46px) A;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+}
+footer {
+  padding: 4vw;
+  background: var(--red);
+  color: var(--cream);
+  overflow: hidden;
+}
+.word {
+  pointer-events: none;
+  font-size: 44vw;
+  line-height: 1.14;
+  text-align: center;
+  transform: skew(-7deg) scaleX(1.18);
+  margin-top: 4vw;
+}
+dialog {
+  background: var(--cream);
+  border: 2px solid;
+  border-radius: 18px;
+  width: min(430px, 90%);
+  padding: 28px;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #24191180;
+}
+dialog button,
+dialog a {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: 28px A;
+  padding: 5px;
+}
+#info button:hover,
+#info a:hover {
+  color: var(--red);
+}
+#close {
+  text-align: right;
+  font: 22px Arial;
+}
+@media (max-width: 740px) {
+  nav {
+    gap: 14px;
+  }
+  .optional,
+  #hint {
+    display: none;
+  }
+  .pill {
+    padding: 10px 14px;
+  }
+  .logo {
+    font-size: 36px;
+  }
+  small {
+    font-size: 10px;
+  }
+  strong {
+    font-size: 24px;
+  }
+  .pager {
+    gap: 8px;
+  }
+  .pager button {
+    width: 44px;
+    font-size: 23px;
+  }
+  h1 {
+    font-size: min(43vw, 40svh);
+  }
+  .shadow {
+    width: 60vw;
+    top: calc(49% + min(56vw, 33svh));
+  }
+  .spread {
+    grid-template-columns: 1fr;
+    padding: 16vw 7vw;
+    gap: 10vw;
+  }
+  h2,
+  #historia h2,
+  #mistura h2 {
+    font-size: 19vw;
+    margin: 6vw 0;
+  }
+  .poster {
+    width: 86%;
+    margin: 4vw auto;
+    padding: 6vw 0;
+  }
+  .poster span {
+    font-size: 28vw;
+  }
+  .sticker {
+    font-size: 14vw;
+    padding: 0 5vw;
+  }
+  fieldset button {
+    padding: 10px;
+    font-size: 14px;
+  }
+  footer {
+    padding: 8vw 4vw;
+  }
+  footer small {
+    max-width: 40%;
+  }
+}
+@media (max-height: 500px) {
+  .logo {
+    font-size: 30px;
+  }
+  strong {
+    font-size: 20px;
+  }
+  .pager button {
+    width: 40px;
+  }
+  .pill {
+    padding: 7px 12px;
+  }
+  #hint {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
