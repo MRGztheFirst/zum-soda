@@ -124,7 +124,7 @@ export function studio(
           sign = dx < 0 ? -1 : 1;
         const phase = time * (0.92 + i * 0.11) + i * 2.4;
         const offset = mobile
-          ? Math.sign(dx) * [0.33, 0.33, 0.364, 0.34, 0.166][i]
+          ? Math.sign(dx) * [0.33, 0.33, 0.364, 0.34, 0.319][i]
           : dx;
         item.position.set(
           width * offset +

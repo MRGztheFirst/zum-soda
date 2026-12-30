@@ -98,7 +98,7 @@ export function animate(initial: View) {
     );
   function resize() {
     fit();
-    view.resize(stage.clientWidth, stage.clientHeight);
+    view.resize(el("#art").clientWidth, el("#art").clientHeight);
     dirty = true;
   }
   const timeline = gsap.fromTo(
@@ -188,6 +188,7 @@ export function animate(initial: View) {
   effects.add("(prefers-reduced-motion: no-preference)", () => {
     for (const [selector, tilt] of [
       [".poster", -14],
+      [".word", -4],
       ["#drink", -8],
       [".faces", 6],
     ] as const) {

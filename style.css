@@ -160,7 +160,7 @@ h1 {
   left: 50%;
   color: var(--ink);
   font: min(28vw, 43svh)/1.32 A;
-  letter-spacing: -0.038em;
+  letter-spacing: -0.018em;
   transform: translate(-50%, -50%) scaleX(var(--fit, 1));
   white-space: nowrap;
 }
@@ -306,21 +306,21 @@ figure {
 figcaption {
   font: clamp(22px, 2.5vw, 46px) A;
   text-transform: uppercase;
-  transform: rotate(-4deg);
+  line-height: 1.25;
 }
 footer {
   padding: 4vw;
-  background: var(--red);
+  background: #c62b1c;
   color: var(--cream);
   overflow: hidden;
 }
 .word {
   pointer-events: none;
-  font-size: 44vw;
+  font-size: 41vw;
   line-height: 1.14;
   text-align: center;
   transform: skew(-7deg) scaleX(1.18);
-  margin-top: 4vw;
+  margin: 3vw 0;
 }
 dialog {
   background: var(--cream);
@@ -413,9 +413,6 @@ dialog a {
   footer {
     padding: 8vw 4vw;
   }
-  footer small {
-    max-width: 40%;
-  }
 }
 @media (max-height: 500px) {
   .logo {
@@ -440,3 +437,184 @@ dialog a {
   }
 }
 
+.author,
+.credits {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 36px);
+}
+.author {
+  font-weight: 400;
+  line-height: 1.45;
+}
+.author b {
+  display: block;
+  font-size: 1.2em;
+}
+.signature {
+  background: var(--cream);
+  color: var(--dark);
+  border-radius: 50%;
+  transform: rotate(-9deg) skew(-8deg);
+  font: clamp(32px, 4vw, 72px)/1.55 A;
+  padding: 0 0.42em;
+  letter-spacing: -0.03em;
+}
+.credits {
+  border-top: 1px solid #fff6db99;
+  padding-top: 2vw;
+  justify-content: space-between;
+}
+.credits p {
+  margin: 0;
+  font: 400 14px/1.55 Arial;
+  text-align: right;
+}
+.credits a {
+  display: inline-flex;
+  gap: 0.4em;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.credits a::after {
+  content: "↗";
+  transition: transform 0.22s;
+}
+.credits a:is(:hover, :focus-visible)::after {
+  transform: translate(3px, -3px);
+}
+.credits a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+@media (max-width: 960px) {
+  .credits {
+    flex-direction: column;
+    align-items: start;
+    gap: 8px;
+  }
+  .credits p {
+    text-align: left;
+  }
+  .credits nav {
+    gap: 24px;
+  }
+}
+@media (max-width: 600px) {
+  .byline {
+    flex-wrap: wrap;
+    row-gap: 20px;
+  }
+  .author {
+    font-size: 14px;
+  }
+  footer .pill {
+    font-size: 13px;
+    padding: 9px 12px;
+  }
+  .credits nav {
+    width: 100%;
+    gap: 4px;
+    font-size: clamp(12px, 3.5vw, 15px);
+  }
+  .credits p {
+    font-size: 13px;
+  }
+  .word {
+    margin: 7vw 0;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (min-height: 501px) {
+  h1 {
+    top: 21%;
+    font-size: min(29vw, 15svh);
+  }
+  #art {
+    top: 27%;
+    height: 60%;
+  }
+  .shadow {
+    top: 77%;
+  }
+}
+@media (max-width: 360px) {
+  nav {
+    gap: 8px;
+    font-size: 13px;
+  }
+  .pager {
+    gap: 4px;
+  }
+  .pager button {
+    width: 40px;
+  }
+  strong {
+    font-size: 20px;
+  }
+  small {
+    letter-spacing: 0.4px;
+  }
+  fieldset button {
+    padding: 9px 8px;
+    font-size: 13px;
+  }
+}
+@media (max-height: 500px) {
+  header {
+    top: 2%;
+  }
+  .controls {
+    bottom: 2%;
+  }
+  small {
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    footer {
+      animation: arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 48%;
+    }
+    @keyframes arrive {
+      from {
+        clip-path: inset(0 4% round 40px);
+      }
+      to {
+        clip-path: inset(0);
+      }
+    }
+  }
+}
+@media (min-width: 741px) {
+  footer {
+    padding-block: min(4vw, 4svh);
+  }
+  .word {
+    font-size: min(41vw, 53svh);
+    margin-block: min(3vw, 3svh);
+  }
+  .signature {
+    font-size: min(4vw, 7svh);
+  }
+  .credits {
+    padding-top: min(2vw, 2svh);
+  }
+}
+@media (max-height: 500px) {
+  #art {
+    top: 10%;
+    height: 80%;
+  }
+  .shadow {
+    top: 77%;
+  }
+  .word {
+    font-size: 39svh;
+  }
+}
+footer .byline {
+  row-gap: 20px;
+}
